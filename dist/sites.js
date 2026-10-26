@@ -1,4 +1,4 @@
-// Curated references and the imported Brave Design folders. URLs are sanitized.
+// Curated references and imported Brave Design bookmarks. URLs are sanitized.
 export const categories = [
   {
     "id": "websites",
@@ -19,10 +19,6 @@ export const categories = [
   {
     "id": "tools",
     "title": "Tools"
-  },
-  {
-    "id": "inspo",
-    "title": "Inspo"
   },
   {
     "id": "prompts",
@@ -59,8 +55,7 @@ export const sites = [
     "favicon": "./assets/favicons/cantor8.png",
     "snapshot": "./assets/previews/cantor8.webp",
     "categories": [
-      "websites",
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -80,8 +75,7 @@ export const sites = [
     "monogram": "ru",
     "favicon": "./assets/favicons/ruul.ico",
     "categories": [
-      "websites",
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -92,8 +86,7 @@ export const sites = [
     "favicon": "./assets/favicons/baseten.png",
     "snapshot": "./assets/previews/baseten.webp",
     "categories": [
-      "websites",
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -103,8 +96,7 @@ export const sites = [
     "monogram": "sd",
     "favicon": "./assets/favicons/shopify-design.png",
     "categories": [
-      "websites",
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -359,7 +351,7 @@ export const sites = [
     "url": "https://tanvir.io/",
     "monogram": "TT",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/tanvir-io-ad0313df.png"
   },
@@ -369,7 +361,7 @@ export const sites = [
     "url": "https://www.arlan.me/vault",
     "monogram": "V",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/arlan-me-39929ee3.png"
   },
@@ -379,7 +371,7 @@ export const sites = [
     "url": "https://nevflynn.com/",
     "monogram": "NF",
     "categories": [
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -388,7 +380,7 @@ export const sites = [
     "url": "https://ericsonl.com/",
     "monogram": "EL",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/ericsonl-com-566e5bc9.png"
   },
@@ -398,7 +390,7 @@ export const sites = [
     "url": "https://jurildigamon.com/",
     "monogram": "JD",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/jurildigamon-com-09a64b5a.png"
   },
@@ -408,7 +400,7 @@ export const sites = [
     "url": "https://tome.app/marie-p-reyes/marie-r-portfolio-2025-cluzhpjti0syno364u03vgdu8",
     "monogram": "MR",
     "categories": [
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -417,7 +409,7 @@ export const sites = [
     "url": "https://www.paulfaivret.com/",
     "monogram": "PF",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/paulfaivret-com-6eb910d8.png"
   },
@@ -427,7 +419,7 @@ export const sites = [
     "url": "https://xichatibagos.com/",
     "monogram": "XS",
     "categories": [
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -436,7 +428,7 @@ export const sites = [
     "url": "https://brittanychiang.com/",
     "monogram": "BC",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/brittanychiang-com-c6669b16.png"
   },
@@ -446,7 +438,7 @@ export const sites = [
     "url": "https://jant.fr/",
     "monogram": "JH",
     "categories": [
-      "inspo"
+      "websites"
     ]
   },
   {
@@ -455,7 +447,7 @@ export const sites = [
     "url": "https://dsaltaren.com/fold",
     "monogram": "FP",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/dsaltaren-com-7eb002c8.ico"
   },
@@ -465,7 +457,7 @@ export const sites = [
     "url": "https://www.paymongo.com/",
     "monogram": "SP",
     "categories": [
-      "inspo"
+      "websites"
     ],
     "favicon": "./assets/favicons/paymongo-com-3591c507.ico",
     "embedBlocked": true

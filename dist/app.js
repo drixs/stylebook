@@ -17,7 +17,7 @@ function savePreference(key, value) {
 function readFolders() {
   try {
     const saved = JSON.parse(readPreference('stylebook.folders'));
-    return new Set(Array.isArray(saved) ? saved.filter((id) => categories.some((c) => c.id === id)) : []);
+    return new Set(Array.isArray(saved) ? saved.map((id) => id === 'inspo' ? 'websites' : id).filter((id) => categories.some((c) => c.id === id)) : []);
   } catch { return new Set(); }
 }
 const openFolders = readFolders();
@@ -42,8 +42,9 @@ function svgIcon(name) {
   svg.setAttribute('fill', 'none');
   svg.setAttribute('aria-hidden', 'true');
   svg.classList.add(name === 'folder' ? 'folder-icon' : 'folder-chevron');
+  if (name !== 'folder') svg.setAttribute('viewBox', '0 0 16 16');
   const path = document.createElementNS(svg.namespaceURI, 'path');
-  path.setAttribute('d', name === 'folder' ? 'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z' : 'm9 5 7 7-7 7');
+  path.setAttribute('d', name === 'folder' ? 'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z' : 'M4 6.5L8 10.5L12 6.5');
   svg.append(path);
   return svg;
 }
@@ -113,27 +114,48 @@ function renderList(query = '') {
   for (const category of categories) {
     const references = filtered.filter((site) => site.categories.includes(category.id));
     if (currentQuery && !references.length) continue;
-    const group = document.createElement('details');
-    group.className = 'category-group';
+    const group = document.createElement('div');
+    group.className = 'category-group t-acc';
     group.dataset.categoryId = category.id;
-    group.open = Boolean(currentQuery) || openFolders.has(category.id);
-    const summary = document.createElement('summary');
-    summary.className = 'category-row';
+    const expanded = Boolean(currentQuery) || openFolders.has(category.id);
+    group.dataset.open = String(expanded);
+    const head = document.createElement('button');
+    head.type = 'button';
+    head.className = 'category-row t-acc-head';
+    head.setAttribute('aria-expanded', String(expanded));
+    head.setAttribute('aria-controls', `category-panel-${category.id}`);
     const label = document.createElement('span');
     label.className = 'category-title';
     label.textContent = category.title;
     const count = document.createElement('span');
     count.className = 'category-count';
     count.textContent = references.length;
+    const chevron = document.createElement('span');
+    chevron.className = 't-acc-chevron';
+    chevron.append(svgIcon('chevron'));
+    head.append(svgIcon('folder'), label, count, chevron);
+    const panel = document.createElement('div');
+    panel.className = 't-acc-panel';
+    panel.id = `category-panel-${category.id}`;
+    panel.inert = !expanded;
+    panel.setAttribute('aria-hidden', String(!expanded));
+    const inner = document.createElement('div');
+    inner.className = 't-acc-panel-inner';
     const list = document.createElement('ul');
     list.className = 'site-list';
     list.setAttribute('aria-label', `${category.title} references`);
     list.append(...references.map(renderReference));
-    summary.append(svgIcon('folder'), label, count, svgIcon('chevron'));
-    group.append(summary, list);
-    group.addEventListener('toggle', () => {
-      if (!group.isConnected || currentQuery) return;
-      if (group.open) openFolders.add(category.id); else openFolders.delete(category.id);
+    inner.append(list);
+    panel.append(inner);
+    group.append(head, panel);
+    head.addEventListener('click', () => {
+      const open = group.dataset.open !== 'true';
+      group.dataset.open = String(open);
+      head.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
+      panel.setAttribute('aria-hidden', String(!open));
+      if (currentQuery) return;
+      if (open) openFolders.add(category.id); else openFolders.delete(category.id);
       savePreference('stylebook.folders', JSON.stringify([...openFolders]));
     });
     groups.push(group);

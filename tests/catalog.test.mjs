@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import { categories, sites } from '../dist/sites.js';
 
-test('all seven folders have valid references and stable unique IDs', () => {
-  assert.deepEqual(categories.map(c => c.title), ['Websites', 'Fonts', 'Icons', 'Collections', 'Tools', 'Inspo', 'Prompts']);
+test('all six folders have valid references and stable unique IDs', () => {
+  assert.deepEqual(categories.map(c => c.title), ['Websites', 'Fonts', 'Icons', 'Collections', 'Tools', 'Prompts']);
   assert.equal(new Set(sites.map(s => s.id)).size, sites.length);
   for (const site of sites) {
     assert.ok(site.title && site.monogram && site.categories.length);
@@ -34,7 +34,9 @@ test('explicit tools are present and Brave folder memberships survive URL dedupl
     assert.ok(sites.some(s => s.url === url && s.categories.includes('tools')));
   }
   const shopify = sites.find(s => s.id === 'shopify-design');
-  assert.ok(shopify.categories.includes('websites') && shopify.categories.includes('inspo'));
+  assert.deepEqual(shopify.categories, ['websites']);
+  assert.ok(sites.every(s => !s.categories.includes('inspo')));
+  assert.equal(sites.filter(s => s.categories.includes('websites')).length, 25);
   assert.ok(sites.some(s => s.url === 'https://bencho.dev/blocks/command' && s.categories.includes('tools')));
 });
 

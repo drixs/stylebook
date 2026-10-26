@@ -1,6 +1,6 @@
 # Stylebook
 
-A personal collection of websites worth coming back to. The app provides a 25/75 library and preview layout, 49 curated references in seven folders, search, dark and light themes, and loading and retry states.
+A personal collection of websites worth coming back to. The app provides a 25/75 library and preview layout, 49 curated references in six folders, search, dark and light themes, and loading and retry states.
 
 ## Run locally
 
@@ -29,9 +29,9 @@ Light is the default theme. The optional dark theme uses pure black (`#000000`) 
 
 ## Categories and bookmark import
 
-The 44 bookmarks from Brave’s primary `Design` folder were imported into their original folders: Fonts, Icons, Collections, Tools, and Inspo. Loose Design bookmarks are in Websites. Duplicate URLs share one record while retaining membership in each source folder. Tools also includes the three explicitly requested tool URLs. Prompts contains the AI design tells prompt, displayed as local plain text without executing its instructions. Authentication and tracking parameters are removed from imported URLs. Unrelated browser bookmarks are excluded. There are 49 unique references; folder counts can overlap.
+The 44 bookmarks from Brave’s primary `Design` folder were imported into their original folders: Fonts, Icons, Collections, and Tools. Inspo and loose Design bookmarks are merged into Websites. Duplicate URLs share one record while retaining membership in the remaining folders. Tools also includes the three explicitly requested tool URLs. Prompts contains the AI design tells prompt, displayed as local plain text without executing its instructions. Authentication and tracking parameters are removed from imported URLs. Unrelated browser bookmarks are excluded. There are 49 unique references; folder counts can overlap.
 
-Folders start collapsed and remember which ones you open. Search includes category names and expands matching folders. Light mode uses a new explicit preference key so the previous dark default is migrated once.
+Folders use the transitions.dev accordion with 250ms expansion, collapse, and chevron transitions; reduced-motion preferences disable those transitions. Closed folder contents are removed from keyboard focus and the accessibility tree. Folders start collapsed and remember which ones you open. An earlier saved Inspo folder state maps to Websites. Search includes category names and expands matching folders. Light mode uses a new explicit preference key so the previous dark default is migrated once.
 
 ## Initial website references
 
@@ -47,3 +47,7 @@ Folders start collapsed and remember which ones you open. Search includes catego
 ## Privacy and scope
 
 This version is a static reference viewer. The private hosted deployment restricts access through its hosting provider; the app itself does not implement accounts or a database. Publishing these static files elsewhere does not add authentication. External live previews contact their original websites directly. Screenshot assets are reference captures, not editable design assets; their designs belong to their original owners.
+
+## Vercel
+
+The tracked `vercel.json` deploys the static `dist/` directory with no framework build or dependency installation. Run `vercel --prod` from the project root after linking it to your Vercel account. The `.vercel/` folder remains local and ignored.

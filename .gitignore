@@ -6,3 +6,5 @@ node_modules/
 .openai/*.local.*
 .openai/deploy*
 !dist/
+
+.vercel/
