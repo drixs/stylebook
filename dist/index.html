@@ -19,33 +19,23 @@
     <a class="skip-link" href="#preview-heading">Skip to preview</a>
     <main class="workspace">
       <aside class="library" aria-label="Design reference library">
-        <header class="library-header">
-          <a class="brand" href="./" aria-label="Stylebook home">
-            <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 5h10v22H5zM18 5h9v22h-9z" fill="currentColor"/><path d="m21 9 3 3-3 3" stroke="var(--sidebar)" stroke-width="1.6"/></svg>
-            <span>stylebook<span class="brand-period">.</span></span>
-          </a>
-          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
-            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
-          </button>
-        </header>
-        <div class="collection-intro">
-          <span class="eyebrow">YOUR PERSONAL INDEX</span>
-          <h1>Good design.<br /> Kept close.</h1>
-          <p>A few corners of the internet<br class="intro-break" /> worth coming back to.</p>
-        </div>
         <div class="library-controls">
+          <div class="search-toolbar">
           <label class="search-field">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
             <input id="search" type="search" placeholder="Find a website…" aria-label="Find a website" autocomplete="off" />
           </label>
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+              <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+              <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+            </button>
+          </div>
           <div class="list-heading"><h2>All websites</h2><span id="site-count" class="count">08</span></div>
         </div>
         <nav class="site-nav" aria-label="Saved websites">
           <ul id="site-list" class="site-list"></ul>
           <p id="empty-search" class="empty-search" hidden>No websites found.<br /><span>Try a different name or URL.</span></p>
         </nav>
-        <footer class="library-footer"><span class="small-book" aria-hidden="true">↳</span><span>Collected with intention.</span><span class="footer-label">VOL. 01</span></footer>
       </aside>
       <section class="preview-panel" aria-labelledby="preview-heading">
         <h2 id="preview-heading" class="visually-hidden" tabindex="-1">Integrated Biosciences</h2>

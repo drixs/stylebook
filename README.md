@@ -1,6 +1,6 @@
 # Stylebook
 
-A personal collection of websites worth coming back to. The first version provides a 30/70 library and preview layout, eight curated references, search, dark and light themes, and loading and retry states.
+A personal collection of websites worth coming back to. The app provides a 25/75 library and preview layout, eight curated references, search, dark and light themes, and loading and retry states.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ The dark theme uses pure black (`#000000`) surfaces. Light mode remains availabl
 - Cantor8 and Baseten send `X-Frame-Options: SAMEORIGIN` and `Content-Security-Policy: frame-ancestors 'self'` (checked October 26, 2026). Their previews use explicitly labeled saved screenshots. Open the original for scrolling interactions and animation.
 - Browsers do not reliably report cross-origin iframe failures to parent pages. A load event is not proof that embedded content rendered. Every preview includes a floating “Open website” fallback. Embedding policies can change; update the snapshot setting if needed.
 - The theme and last selected reference are saved in the current browser. Dark is the default. The app still works when browser storage is unavailable.
-- Desktop uses the requested 30/70 columns. Narrow screens stack the library above the preview.
+- Desktop uses 25/75 columns and 14px regular text. The sidebar contains search, a theme toggle, and the reference list. Website favicons retain their original shapes on transparent containers; missing icons use circular black-and-white initials. List rows have distinct hover and keyboard focus states, including when selected. Narrow screens stack the library above the preview.
 
 ## Initial references
 
