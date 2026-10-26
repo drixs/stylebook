@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "node scripts/dev.mjs",
     "start": "node scripts/dev.mjs",
-    "check": "node --check dist/app.js && node --check dist/sites.js && node --check scripts/dev.mjs"
+    "check": "node --check dist/app.js && node --check dist/sites.js && node --check scripts/dev.mjs",
+    "test": "node --test"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

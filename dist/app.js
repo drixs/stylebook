@@ -1,8 +1,9 @@
-import { sites } from './sites.js';
+import { categories, sites } from './sites.js';
 
 const $ = (id) => document.getElementById(id);
 const PREVIEW_TIMEOUT = 20000;
 let currentSite;
+let currentQuery = '';
 let generation = 0;
 let timeout;
 let cleanupPreview = () => {};
@@ -10,15 +11,17 @@ let cleanupPreview = () => {};
 function readPreference(key) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
-
 function savePreference(key, value) {
-  try { localStorage.setItem(key, value); } catch { /* Browsing still works without storage. */ }
+  try { localStorage.setItem(key, value); } catch { /* Storage is optional. */ }
 }
-
-function domain(url) {
-  return new URL(url).hostname.replace(/^www\./, '');
+function readFolders() {
+  try {
+    const saved = JSON.parse(readPreference('stylebook.folders'));
+    return new Set(Array.isArray(saved) ? saved.filter((id) => categories.some((c) => c.id === id)) : []);
+  } catch { return new Set(); }
 }
-
+const openFolders = readFolders();
+function domain(url) { return new URL(url).hostname.replace(/^www\./, ''); }
 function updateThemeControl() {
   const light = document.documentElement.dataset.theme === 'light';
   const label = `Switch to ${light ? 'dark' : 'light'} theme`;
@@ -26,84 +29,133 @@ function updateThemeControl() {
   $('theme-toggle').title = label;
   document.querySelector('meta[name="theme-color"]').content = light ? '#ffffff' : '#000000';
 }
-
 $('theme-toggle').addEventListener('click', () => {
   const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = theme;
-  savePreference('stylebook.theme', theme);
+  savePreference('stylebook.theme.preference', theme);
   updateThemeControl();
 });
 
+function svgIcon(name) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.classList.add(name === 'folder' ? 'folder-icon' : 'folder-chevron');
+  const path = document.createElementNS(svg.namespaceURI, 'path');
+  path.setAttribute('d', name === 'folder' ? 'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z' : 'm9 5 7 7-7 7');
+  svg.append(path);
+  return svg;
+}
+
+function renderReference(site) {
+  const item = document.createElement('li');
+  item.className = `site-item${site.id === currentSite?.id ? ' is-selected' : ''}`;
+  item.dataset.siteId = site.id;
+  const select = document.createElement('button');
+  select.className = 'site-select';
+  select.type = 'button';
+  select.setAttribute('aria-label', `Preview ${site.title}`);
+  select.setAttribute('aria-pressed', String(site.id === currentSite?.id));
+  select.title = site.title;
+  const mark = document.createElement('span');
+  mark.className = 'site-icon';
+  mark.setAttribute('aria-hidden', 'true');
+  const initials = document.createElement('span');
+  initials.textContent = site.monogram.toUpperCase();
+  mark.append(initials);
+  if (site.favicon) {
+    const icon = document.createElement('img');
+    icon.className = 'site-favicon';
+    icon.alt = '';
+    icon.width = 24;
+    icon.height = 24;
+    icon.hidden = true;
+    icon.addEventListener('load', () => {
+      mark.classList.add('has-favicon');
+      initials.hidden = true;
+      icon.hidden = false;
+    }, { once: true });
+    icon.addEventListener('error', () => {
+      mark.classList.remove('has-favicon');
+      initials.hidden = false;
+      icon.remove();
+    }, { once: true });
+    icon.src = site.favicon;
+    mark.append(icon);
+  }
+  const copy = document.createElement('span');
+  copy.className = 'site-copy';
+  const title = document.createElement('span');
+  title.className = 'site-title';
+  title.textContent = site.title;
+  const url = document.createElement('span');
+  url.className = 'site-url';
+  url.textContent = domain(site.url);
+  copy.append(title, url);
+  const arrow = document.createElement('span');
+  arrow.className = 'selection-arrow';
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = '↗';
+  select.append(mark, copy, arrow);
+  select.addEventListener('click', () => selectSite(site));
+  item.append(select);
+  return item;
+}
+
 function renderList(query = '') {
-  const filtered = sites.filter((site) => `${site.title} ${site.url}`.toLowerCase().includes(query.trim().toLowerCase()));
-  $('site-list').replaceChildren(...filtered.map((site) => {
-    const item = document.createElement('li');
-    item.className = `site-item${site.id === currentSite?.id ? ' is-selected' : ''}`;
-    item.dataset.siteId = site.id;
-    const select = document.createElement('button');
-    select.className = 'site-select';
-    select.type = 'button';
-    select.setAttribute('aria-label', `Preview ${site.title}`);
-    select.setAttribute('aria-pressed', String(site.id === currentSite?.id));
-    const mark = document.createElement('span');
-    mark.className = 'site-icon';
-    mark.setAttribute('aria-hidden', 'true');
-    const initials = document.createElement('span');
-    initials.textContent = site.monogram.toUpperCase();
-    mark.append(initials);
-    if (site.favicon) {
-      const icon = document.createElement('img');
-      icon.className = 'site-favicon';
-      icon.alt = '';
-      icon.width = 22;
-      icon.height = 22;
-      icon.hidden = true;
-      icon.addEventListener('load', () => {
-        mark.classList.add('has-favicon');
-        initials.hidden = true;
-        icon.hidden = false;
-      }, { once: true });
-      icon.addEventListener('error', () => {
-        mark.classList.remove('has-favicon');
-        initials.hidden = false;
-        icon.remove();
-      }, { once: true });
-      icon.src = site.favicon;
-      mark.append(icon);
-    }
-    const title = document.createElement('span');
-    title.className = 'site-title';
-    title.textContent = site.title;
-    const arrow = document.createElement('span');
-    arrow.className = 'selection-arrow';
-    arrow.setAttribute('aria-hidden', 'true');
-    arrow.textContent = '↗';
-    select.append(mark, title, arrow);
-    select.addEventListener('click', () => selectSite(site));
-    const link = document.createElement('a');
-    link.className = 'site-url';
-    link.href = site.url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.setAttribute('aria-label', `Open ${site.title} in a new tab`);
-    link.textContent = domain(site.url);
-    item.append(select, link);
-    return item;
-  }));
+  currentQuery = query.trim().toLowerCase();
+  const filtered = sites.filter((site) => {
+    const folders = categories.filter((c) => site.categories.includes(c.id)).map((c) => c.title).join(' ');
+    return `${site.title} ${site.url} ${folders}`.toLowerCase().includes(currentQuery);
+  });
+  const groups = [];
+  for (const category of categories) {
+    const references = filtered.filter((site) => site.categories.includes(category.id));
+    if (currentQuery && !references.length) continue;
+    const group = document.createElement('details');
+    group.className = 'category-group';
+    group.dataset.categoryId = category.id;
+    group.open = Boolean(currentQuery) || openFolders.has(category.id);
+    const summary = document.createElement('summary');
+    summary.className = 'category-row';
+    const label = document.createElement('span');
+    label.className = 'category-title';
+    label.textContent = category.title;
+    const count = document.createElement('span');
+    count.className = 'category-count';
+    count.textContent = references.length;
+    const list = document.createElement('ul');
+    list.className = 'site-list';
+    list.setAttribute('aria-label', `${category.title} references`);
+    list.append(...references.map(renderReference));
+    summary.append(svgIcon('folder'), label, count, svgIcon('chevron'));
+    group.append(summary, list);
+    group.addEventListener('toggle', () => {
+      if (!group.isConnected || currentQuery) return;
+      if (group.open) openFolders.add(category.id); else openFolders.delete(category.id);
+      savePreference('stylebook.folders', JSON.stringify([...openFolders]));
+    });
+    groups.push(group);
+  }
+  $('site-list').replaceChildren(...groups);
   $('site-count').textContent = String(filtered.length).padStart(2, '0');
   $('empty-search').hidden = filtered.length > 0;
+  updateSelection();
 }
 
 function updateSelection() {
-  // Keep the focused list button in place when switching references.
-  for (const item of $('site-list').children) {
+  for (const item of document.querySelectorAll('.site-item')) {
     const selected = item.dataset.siteId === currentSite.id;
     item.classList.toggle('is-selected', selected);
     item.querySelector('button').setAttribute('aria-pressed', String(selected));
   }
+  for (const group of document.querySelectorAll('.category-group')) {
+    group.classList.toggle('contains-selection', currentSite.categories.includes(group.dataset.categoryId));
+  }
 }
-
 function selectSite(site) {
+  if (currentSite?.id === site.id) return;
   currentSite = site;
   savePreference('stylebook.selected', site.id);
   updateSelection();
@@ -118,9 +170,10 @@ function loadPreview() {
   const snapshot = Boolean(site.snapshot);
   $('preview-heading').textContent = site.title;
   document.title = `${site.title} — Stylebook`;
-  $('preview-kind').textContent = snapshot ? 'SAVED PREVIEW' : 'LIVE PREVIEW';
+  $('preview-kind').textContent = site.kind === 'prompt' ? 'PROMPT' : snapshot ? 'SAVED PREVIEW' : site.embedBlocked ? 'EXTERNAL LINK' : 'LIVE PREVIEW';
   $('snapshot-notice').hidden = !snapshot;
-  $('show-preview').hidden = snapshot;
+  $('show-preview').hidden = snapshot || site.embedBlocked || site.kind === 'prompt';
+  $('retry').hidden = Boolean(site.embedBlocked);
   for (const id of ['open-site', 'snapshot-link', 'error-link']) $(id).href = site.url;
   $('preview-stage').setAttribute('aria-busy', 'true');
   $('loading').hidden = false;
@@ -129,7 +182,7 @@ function loadPreview() {
   $('preview-error').hidden = true;
   $('status-dot').dataset.state = 'loading';
 
-  const preview = document.createElement(snapshot ? 'img' : 'iframe');
+  let preview;
   const onReady = () => {
     if (run !== generation) return;
     clearTimeout(timeout);
@@ -148,6 +201,36 @@ function loadPreview() {
     $('error-title').textContent = snapshot ? 'The saved preview couldn’t load' : 'This preview is taking a little longer';
     $('error-message').textContent = snapshot ? 'Try again, or explore the original website in a new tab.' : 'The website may be slow or may not allow embedded previews. You can still open the original.';
   };
+  if (site.embedBlocked && !snapshot) {
+    $('preview-content').replaceChildren();
+    onError();
+    $('error-title').textContent = 'This website blocks embedded previews';
+    $('error-message').textContent = 'Open the original website to explore this reference.';
+    return;
+  }
+  if (site.kind === 'prompt') {
+    const controller = new AbortController();
+    cleanupPreview = () => controller.abort();
+    $('preview-content').replaceChildren();
+    timeout = setTimeout(() => { controller.abort(); onError(); }, PREVIEW_TIMEOUT);
+    fetch(site.content, { signal: controller.signal })
+      .then((response) => { if (!response.ok) throw new Error('Prompt unavailable'); return response.text(); })
+      .then((text) => {
+        if (run !== generation) return;
+        const article = document.createElement('article');
+        article.className = 'prompt-document';
+        const heading = document.createElement('h1');
+        heading.textContent = site.title;
+        const body = document.createElement('pre');
+        body.textContent = text;
+        article.append(heading, body);
+        $('preview-content').replaceChildren(article);
+        onReady();
+      })
+      .catch((error) => { if (run === generation && error.name !== 'AbortError') onError(); });
+    return;
+  }
+  preview = document.createElement(snapshot ? 'img' : 'iframe');
   preview.addEventListener('load', onReady);
   preview.addEventListener('error', onError);
   cleanupPreview = () => {

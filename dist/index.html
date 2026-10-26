@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content="Your personal collection of websites worth coming back to." />
     <title>Stylebook — Your design reference library</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <script>
       try {
-        document.documentElement.dataset.theme = localStorage.getItem('stylebook.theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = localStorage.getItem('stylebook.theme.preference') === 'dark' ? 'dark' : 'light';
       } catch {}
     </script>
     <link rel="stylesheet" href="./styles.css" />
@@ -23,18 +23,18 @@
           <div class="search-toolbar">
           <label class="search-field">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
-            <input id="search" type="search" placeholder="Find a website…" aria-label="Find a website" autocomplete="off" />
+            <input id="search" type="search" placeholder="Find a reference…" aria-label="Find a reference" autocomplete="off" />
           </label>
-            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+            <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
               <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
               <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
             </button>
           </div>
-          <div class="list-heading"><h2>All websites</h2><span id="site-count" class="count">08</span></div>
+          <div class="list-heading"><h2>Library</h2><span id="site-count" class="count">49</span></div>
         </div>
-        <nav class="site-nav" aria-label="Saved websites">
-          <ul id="site-list" class="site-list"></ul>
-          <p id="empty-search" class="empty-search" hidden>No websites found.<br /><span>Try a different name or URL.</span></p>
+        <nav class="site-nav" aria-label="Reference categories">
+          <div id="site-list" class="category-list"></div>
+          <p id="empty-search" class="empty-search" hidden>No references found.<br /><span>Try a different name, URL, or category.</span></p>
         </nav>
       </aside>
       <section class="preview-panel" aria-labelledby="preview-heading">

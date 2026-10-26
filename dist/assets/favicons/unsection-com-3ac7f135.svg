@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75 75" fill="none">
+  <rect width="75" height="75" rx="16" fill="#0A0A0A"/>
+  <g transform="translate(37.5 37.5) scale(0.68) translate(-37.5 -37.5)">
+    <path d="M45 45L15 75C6.718 75 0 68.286 0 60V0H30V45H45Z" fill="white"/>
+    <path d="M75 0V45H60C51.717 45 45 38.283 45 30V0H75Z" fill="white"/>
+    <path d="M60.0015 75H45.0015L75.0015 45.001V60.001C75.0015 68.285 68.2855 75 60.0015 75Z" fill="white"/>
+  </g>
+</svg>
