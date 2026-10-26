@@ -24,7 +24,7 @@ function updateThemeControl() {
   const label = `Switch to ${light ? 'dark' : 'light'} theme`;
   $('theme-toggle').setAttribute('aria-label', label);
   $('theme-toggle').title = label;
-  document.querySelector('meta[name="theme-color"]').content = light ? '#f6f7f2' : '#111210';
+  document.querySelector('meta[name="theme-color"]').content = light ? '#ffffff' : '#000000';
 }
 
 $('theme-toggle').addEventListener('click', () => {
@@ -46,9 +46,31 @@ function renderList(query = '') {
     select.setAttribute('aria-label', `Preview ${site.title}`);
     select.setAttribute('aria-pressed', String(site.id === currentSite?.id));
     const mark = document.createElement('span');
-    mark.className = `site-monogram ${site.color}`;
+    mark.className = 'site-icon';
     mark.setAttribute('aria-hidden', 'true');
-    mark.textContent = site.monogram;
+    const initials = document.createElement('span');
+    initials.textContent = site.monogram.toUpperCase();
+    mark.append(initials);
+    if (site.favicon) {
+      const icon = document.createElement('img');
+      icon.className = 'site-favicon';
+      icon.alt = '';
+      icon.width = 22;
+      icon.height = 22;
+      icon.hidden = true;
+      icon.addEventListener('load', () => {
+        mark.classList.add('has-favicon');
+        initials.hidden = true;
+        icon.hidden = false;
+      }, { once: true });
+      icon.addEventListener('error', () => {
+        mark.classList.remove('has-favicon');
+        initials.hidden = false;
+        icon.remove();
+      }, { once: true });
+      icon.src = site.favicon;
+      mark.append(icon);
+    }
     const title = document.createElement('span');
     title.className = 'site-title';
     title.textContent = site.title;
@@ -96,13 +118,10 @@ function loadPreview() {
   const snapshot = Boolean(site.snapshot);
   $('preview-heading').textContent = site.title;
   document.title = `${site.title} — Stylebook`;
-  $('site-address').textContent = domain(site.url);
   $('preview-kind').textContent = snapshot ? 'SAVED PREVIEW' : 'LIVE PREVIEW';
-  $('preview-caption').textContent = snapshot ? 'Saved October 26, 2026 · Open the website for interactions.' : 'Explore the original, right here.';
   $('snapshot-notice').hidden = !snapshot;
   $('show-preview').hidden = snapshot;
-  for (const id of ['open-site', 'snapshot-link', 'error-link', 'fallback-link']) $(id).href = site.url;
-  $('fallback-link').hidden = snapshot;
+  for (const id of ['open-site', 'snapshot-link', 'error-link']) $(id).href = site.url;
   $('preview-stage').setAttribute('aria-busy', 'true');
   $('loading').hidden = false;
   $('loading-title').textContent = snapshot ? 'Loading saved preview' : 'Loading your reference';

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#111210" />
+    <meta name="theme-color" content="#000000" />
     <meta name="description" content="Your personal collection of websites worth coming back to." />
     <title>Stylebook — Your design reference library</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
@@ -48,32 +48,22 @@
         <footer class="library-footer"><span class="small-book" aria-hidden="true">↳</span><span>Collected with intention.</span><span class="footer-label">VOL. 01</span></footer>
       </aside>
       <section class="preview-panel" aria-labelledby="preview-heading">
-        <header class="preview-header">
-          <div class="preview-meta">
-            <div class="preview-kicker"><span id="status-dot" class="status-dot"></span><span id="preview-kind">LIVE PREVIEW</span></div>
-            <h2 id="preview-heading" tabindex="-1">Integrated Biosciences</h2>
+        <h2 id="preview-heading" class="visually-hidden" tabindex="-1">Integrated Biosciences</h2>
+        <div id="preview-stage" class="preview-stage" aria-busy="true">
+          <div id="preview-content" class="preview-content"></div>
+          <div id="loading" class="state-overlay" role="status" aria-live="polite">
+            <span class="spinner" aria-hidden="true"></span><h3 id="loading-title">Loading your reference</h3><p id="loading-message">This site is still loading.</p>
           </div>
-          <div class="preview-actions">
-            <button id="reload" class="icon-button reload-button" type="button" aria-label="Reload preview" title="Reload preview"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11.5-1L20 9M4 15l2.5 3A7 7 0 0 0 18 17"/></svg></button>
-            <a id="open-site" class="open-site" href="https://integratedbio.com/" target="_blank" rel="noopener noreferrer"><span>Open website</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+          <div id="preview-error" class="state-overlay error-state" hidden>
+            <span class="state-symbol" aria-hidden="true">↗</span><h3 id="error-title">This preview is taking a little longer</h3><p id="error-message">The website may be slow or may not allow embedded previews.</p>
+            <div class="error-actions"><button id="show-preview" type="button" class="secondary-button">Show preview anyway</button><button id="retry" type="button" class="secondary-button">Try again</button><a id="error-link" class="primary-button" target="_blank" rel="noopener noreferrer">Open website ↗</a></div>
           </div>
-        </header>
-        <div class="preview-workspace">
-          <div class="browser-window">
-            <div class="browser-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="address"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4" y="7" width="8" height="6" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg><span id="site-address">integratedbio.com</span></span><span class="browser-spacer" aria-hidden="true"></span></div>
-            <div id="snapshot-notice" class="snapshot-notice" hidden><span>This website blocks live previews. You’re viewing a saved screenshot.</span><a id="snapshot-link" target="_blank" rel="noopener noreferrer">Visit live site ↗</a></div>
-            <div id="preview-stage" class="preview-stage" aria-busy="true">
-              <div id="preview-content" class="preview-content"></div>
-              <div id="loading" class="state-overlay" role="status" aria-live="polite">
-                <span class="spinner" aria-hidden="true"></span><h3 id="loading-title">Loading your reference</h3><p id="loading-message">This site is still loading.</p>
-              </div>
-              <div id="preview-error" class="state-overlay error-state" hidden>
-                <span class="state-symbol" aria-hidden="true">↗</span><h3 id="error-title">This preview is taking a little longer</h3><p id="error-message">The website may be slow or may not allow embedded previews.</p>
-                <div class="error-actions"><button id="show-preview" type="button" class="secondary-button">Show preview anyway</button><button id="retry" type="button" class="secondary-button">Try again</button><a id="error-link" class="primary-button" target="_blank" rel="noopener noreferrer">Open website ↗</a></div>
-              </div>
-            </div>
-          </div>
-          <footer class="preview-footer"><span id="preview-caption">Explore the original, right here.</span><a id="fallback-link" href="https://integratedbio.com/" target="_blank" rel="noopener noreferrer">Preview not appearing? Open original ↗</a></footer>
+        </div>
+        <div id="snapshot-notice" class="snapshot-notice" hidden><span>Saved screenshot · This website blocks live previews.</span><a id="snapshot-link" target="_blank" rel="noopener noreferrer">Visit live site ↗</a></div>
+        <div class="preview-toolbar" role="group" aria-label="Preview controls">
+          <div class="preview-kicker"><span id="status-dot" class="status-dot"></span><span id="preview-kind">LIVE PREVIEW</span></div>
+          <button id="reload" class="icon-button reload-button" type="button" aria-label="Reload preview" title="Reload preview"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 7a7 7 0 0 1 11.5-1L20 9M4 15l2.5 3A7 7 0 0 0 18 17"/></svg></button>
+          <a id="open-site" class="open-site" href="https://integratedbio.com/" target="_blank" rel="noopener noreferrer" title="Open the original website in a new tab"><span>Open website</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
         </div>
       </section>
     </main>

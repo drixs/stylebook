@@ -14,14 +14,16 @@ Open http://127.0.0.1:4173. Run `npm run check` to check JavaScript syntax. The 
 
 ## Update the collection
 
-Edit `dist/sites.js` to add or update references. Every entry has an ID, title, URL, monogram, and color. An optional `snapshot` points to a locally stored screenshot when the source site blocks embedding. Preserve original URLs, including their query strings.
+Edit `dist/sites.js` to add or update references. Every entry has an ID, title, URL, and fallback monogram. An optional `favicon` points to the website's own icon in `dist/assets/favicons/`; when absent or unable to load, a circular black-and-white monogram appears. An optional `snapshot` points to a locally stored screenshot when the source site blocks embedding. Preserve original URLs, including their query strings.
+
+The dark theme uses pure black (`#000000`) surfaces. Light mode remains available. Previews fill the entire right column without padding, rounded corners, or browser-style framing; compact floating controls provide reload and opening the original website.
 
 ## Preview behavior
 
 - Selecting a website loads its preview and displays a spinner and loading message until the load event.
 - A 20-second timeout offers retry, showing a partially loaded live preview, and opening the original website. A late load can still finish successfully; switching references clears old listeners and timers.
 - Cantor8 and Baseten send `X-Frame-Options: SAMEORIGIN` and `Content-Security-Policy: frame-ancestors 'self'` (checked October 26, 2026). Their previews use explicitly labeled saved screenshots. Open the original for scrolling interactions and animation.
-- Browsers do not reliably report cross-origin iframe failures to parent pages. A load event is not proof that embedded content rendered. Every live preview includes an “Open original” fallback. Embedding policies can change; update the snapshot setting if needed.
+- Browsers do not reliably report cross-origin iframe failures to parent pages. A load event is not proof that embedded content rendered. Every preview includes a floating “Open website” fallback. Embedding policies can change; update the snapshot setting if needed.
 - The theme and last selected reference are saved in the current browser. Dark is the default. The app still works when browser storage is unavailable.
 - Desktop uses the requested 30/70 columns. Narrow screens stack the library above the preview.
 
