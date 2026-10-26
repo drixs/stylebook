@@ -1,0 +1,13 @@
+{
+  "name": "stylebook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A personal library of web design references.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "start": "node scripts/dev.mjs",
+    "check": "node --check dist/app.js && node --check dist/sites.js && node --check scripts/dev.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
